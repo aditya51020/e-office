@@ -1,0 +1,173 @@
+[
+  {
+    "id": "9fe75530-5905-4e78-a9fc-51491080f007",
+    "name": "EMPLOYEE",
+    "permissions": [
+      {
+        "id": "79e6d64c-282b-4999-97b5-7045c0516a97",
+        "roleId": "9fe75530-5905-4e78-a9fc-51491080f007",
+        "permissionId": "30ca73e2-dc57-4816-9030-70592a0b5ec3",
+        "permission": {
+          "id": "30ca73e2-dc57-4816-9030-70592a0b5ec3",
+          "name": "CREATE_FILE"
+        }
+      },
+      {
+        "id": "0cc8166c-350f-4f19-9303-7d7455005b68",
+        "roleId": "9fe75530-5905-4e78-a9fc-51491080f007",
+        "permissionId": "c1b79522-54cc-4ee4-ba70-8c8e64f1364a",
+        "permission": {
+          "id": "c1b79522-54cc-4ee4-ba70-8c8e64f1364a",
+          "name": "UPLOAD_DOCUMENT"
+        }
+      },
+      {
+        "id": "22ed4848-3980-4c11-8f75-ce9c2abb8f84",
+        "roleId": "9fe75530-5905-4e78-a9fc-51491080f007",
+        "permissionId": "312220e1-d76f-4cfe-b581-7864477b29e5",
+        "permission": {
+          "id": "312220e1-d76f-4cfe-b581-7864477b29e5",
+          "name": "VIEW_FILE"
+        }
+      }
+    ]
+  },
+  {
+    "id": "32f599d5-3fe3-495d-9064-f4070c6f5144",
+    "name": "SENIOR",
+    "permissions": [
+      {
+        "id": "e640c924-b7a9-4b54-a043-455668d8c5c8",
+        "roleId": "32f599d5-3fe3-495d-9064-f4070c6f5144",
+        "permissionId": "312220e1-d76f-4cfe-b581-7864477b29e5",
+        "permission": {
+          "id": "312220e1-d76f-4cfe-b581-7864477b29e5",
+          "name": "VIEW_FILE"
+        }
+      },
+      {
+        "id": "c5215ae1-82b4-4858-b0d0-7e0d40982a8d",
+        "roleId": "32f599d5-3fe3-495d-9064-f4070c6f5144",
+        "permissionId": "469a65cf-33e2-4d9e-a2d0-0b7e9a38b096",
+        "permission": {
+          "id": "469a65cf-33e2-4d9e-a2d0-0b7e9a38b096",
+          "name": "EDIT_FILE"
+        }
+      },
+      {
+        "id": "a4ea8761-316b-47e0-bf71-f0ba1b2c7e83",
+        "roleId": "32f599d5-3fe3-495d-9064-f4070c6f5144",
+        "permissionId": "77da593e-c07d-410a-aed9-d1a896e1e09b",
+        "permission": {
+          "id": "77da593e-c07d-410a-aed9-d1a896e1e09b",
+          "name": "FORWARD_FILE"
+        }
+      },
+      {
+        "id": "76c5a9fb-3972-413b-a6a4-616479a9d818",
+        "roleId": "32f599d5-3fe3-495d-9064-f4070c6f5144",
+        "permissionId": "6cdc376b-9dbc-4613-b561-17ca2adb250f",
+        "permission": {
+          "id": "6cdc376b-9dbc-4613-b561-17ca2adb250f",
+          "name": "DIGITAL_SIGN"
+        }
+      },
+      {
+        "id": "39e08135-db75-4e3a-a87c-0fe45d9bf730",
+        "roleId": "32f599d5-3fe3-495d-9064-f4070c6f5144",
+        "permissionId": "2afa066c-23cc-4add-9ea1-597454441727",
+        "permission": {
+          "id": "2afa066c-23cc-4add-9ea1-597454441727",
+          "name": "ADD_REMARK"
+        }
+      },
+      {
+        "id": "5969b7dd-4f70-4544-870a-4ee798a9d3e8",
+        "roleId": "32f599d5-3fe3-495d-9064-f4070c6f5144",
+        "permissionId": "bb312562-731f-4983-8b0e-ce671b210db2",
+        "permission": {
+          "id": "bb312562-731f-4983-8b0e-ce671b210db2",
+          "name": "SOFT_DELETE_FILE"
+        }
+      },
+      {
+        "id": "6a0cd37f-fb57-4391-8106-0c07ec8e3805",
+        "roleId": "32f599d5-3fe3-495d-9064-f4070c6f5144",
+        "permissionId": "01918649-967b-4d0c-8ed1-4186e0e576ca",
+        "permission": {
+          "id": "01918649-967b-4d0c-8ed1-4186e0e576ca",
+          "name": "VIEW_USERS"
+        }
+      },
+      {
+        "id": "dc0375ee-ebf6-4aa7-bdcb-d93afd384583",
+        "roleId": "32f599d5-3fe3-495d-9064-f4070c6f5144",
+        "permissionId": "c9014554-d4d1-4539-87ec-67ef9baebb97",
+        "permission": {
+          "id": "c9014554-d4d1-4539-87ec-67ef9baebb97",
+          "name": "APPROVE_USERS"
+        }
+      },
+      {
+        "id": "3bb170f6-743b-4f61-bebf-11bb7b591064",
+        "roleId": "32f599d5-3fe3-495d-9064-f4070c6f5144",
+        "permissionId": "b3fefd78-39d0-4fa0-b5d7-28284662adc2",
+        "permission": {
+          "id": "b3fefd78-39d0-4fa0-b5d7-28284662adc2",
+          "name": "VIEW_AUDIT_LOGS"
+        }
+      }
+    ]
+  },
+  {
+    "id": "94abb2dd-d119-465a-82e0-cfae17f1d650",
+    "name": "AUTHORITY",
+    "permissions": [
+      {
+        "id": "e3bfee7f-b424-4dba-8732-53b2f248d592",
+        "roleId": "94abb2dd-d119-465a-82e0-cfae17f1d650",
+        "permissionId": "312220e1-d76f-4cfe-b581-7864477b29e5",
+        "permission": {
+          "id": "312220e1-d76f-4cfe-b581-7864477b29e5",
+          "name": "VIEW_FILE"
+        }
+      },
+      {
+        "id": "d2e1e9a8-2b66-400b-92d5-940b64c78a19",
+        "roleId": "94abb2dd-d119-465a-82e0-cfae17f1d650",
+        "permissionId": "2afa066c-23cc-4add-9ea1-597454441727",
+        "permission": {
+          "id": "2afa066c-23cc-4add-9ea1-597454441727",
+          "name": "ADD_REMARK"
+        }
+      },
+      {
+        "id": "1b572cac-8583-47f0-9b18-05052e083071",
+        "roleId": "94abb2dd-d119-465a-82e0-cfae17f1d650",
+        "permissionId": "fbe16155-40c9-4d41-ac5c-c21e39d47370",
+        "permission": {
+          "id": "fbe16155-40c9-4d41-ac5c-c21e39d47370",
+          "name": "APPROVE_FILE"
+        }
+      },
+      {
+        "id": "f7c6173a-0f4f-4543-95e2-f0351d181a1f",
+        "roleId": "94abb2dd-d119-465a-82e0-cfae17f1d650",
+        "permissionId": "f84025a3-d320-4b53-8596-427747f2abac",
+        "permission": {
+          "id": "f84025a3-d320-4b53-8596-427747f2abac",
+          "name": "REJECT_FILE"
+        }
+      },
+      {
+        "id": "a24bc133-3c1b-4c11-ba72-03eb85b3b3ef",
+        "roleId": "94abb2dd-d119-465a-82e0-cfae17f1d650",
+        "permissionId": "15eb1a03-ccee-44fd-899b-2ab9e71e90d1",
+        "permission": {
+          "id": "15eb1a03-ccee-44fd-899b-2ab9e71e90d1",
+          "name": "HOLD_FILE"
+        }
+      }
+    ]
+  }
+]

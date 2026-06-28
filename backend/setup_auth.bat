@@ -1,0 +1,9 @@
+@echo off
+cd /d "c:\Users\adity\OneDrive\Desktop\e-office\backend"
+echo Installing dependencies...
+call npm install --no-interactive --no-audit --no-fund --no-progress
+echo Running prisma migrate...
+call npx prisma migrate dev --name add_password_hash
+echo Generating prisma client...
+call npx prisma generate
+echo Done.

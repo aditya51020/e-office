@@ -1,0 +1,286 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String           @id @default(uuid())
+  name            String
+  email           String           @unique
+  roleId          String?
+  passwordHash    String?
+  status          UserStatus       @default(PENDING)
+  createdAt       DateTime         @default(now())
+  drafts          Draft[]          @relation("CreatedBy")
+  files           File[]           @relation("CurrentOwner")
+  filesCreated    File[]           @relation("FileCreator")
+  filesSigned     File[]           @relation("FileSigner")
+  folderMovements FolderMovement[] @relation("ReceivedBy")
+  foldersOwned    RegistryFolder[] @relation("FolderOwner")
+  remarks         Remark[]
+  notifications   Notification[]
+  auditLogs       AuditLog[]
+  signatures      Signature[]
+  bookmarks       Bookmark[]
+  role            Role?            @relation(fields: [roleId], references: [id])
+}
+
+model Role {
+  id          String           @id @default(uuid())
+  name        String           @unique
+  permissions RolePermission[]
+  users       User[]
+}
+
+model Permission {
+  id    String           @id @default(uuid())
+  name  String           @unique
+  roles RolePermission[]
+}
+
+model RolePermission {
+  id           String     @id @default(uuid())
+  roleId       String
+  permissionId String
+  permission   Permission @relation(fields: [permissionId], references: [id])
+  role         Role       @relation(fields: [roleId], references: [id])
+
+  @@unique([roleId, permissionId])
+}
+
+model File {
+  id             String           @id @default(uuid())
+  fileNumber     String
+  description    String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  createdBy      String?
+  currentOwnerId String?
+  lastForwardedById String?
+  signedBy       String?
+  signedAt       DateTime?
+  signatureHash  String?
+  isDeleted      Boolean          @default(false)
+  status         FileStatus       @default(CREATED)
+  category       String?
+  department     String
+  fileType       FileType         @default(GENERAL)
+  nature         FileNature       @default(RUNNING)
+  fileYear       Int
+  filingDate     DateTime         @default(now())
+  subject        String
+  documents      Document[]
+  drafts         Draft[]
+  creator        User?            @relation("FileCreator", fields: [createdBy], references: [id])
+  currentOwner   User?            @relation("CurrentOwner", fields: [currentOwnerId], references: [id])
+  signer         User?            @relation("FileSigner", fields: [signedBy], references: [id])
+  remarks        Remark[]
+  folders        RegistryFolder[]
+  bookmarks      Bookmark[]
+
+  @@unique([fileNumber, fileType, fileYear])
+}
+
+model RegistryFolder {
+  id              String           @id @default(uuid())
+  folderNumber    String           @unique
+  fileId          String
+  creationDate    DateTime         @default(now())
+  currentLocation String
+  currentOwnerId  String?
+  status          FileStatus       @default(CREATED)
+  caseId          String?
+  court           String?
+  establishment   String?
+  documents       Document[]
+  movements       FolderMovement[]
+  file            File             @relation(fields: [fileId], references: [id])
+  currentOwner    User?            @relation("FolderOwner", fields: [currentOwnerId], references: [id])
+}
+
+model FolderMovement {
+  id           String         @id @default(uuid())
+  folderId     String
+  fromSection  String
+  toSection    String
+  movementDate DateTime       @default(now())
+  receivedById String
+  remarks      String?
+  folder       RegistryFolder @relation(fields: [folderId], references: [id])
+  receivedBy   User           @relation("ReceivedBy", fields: [receivedById], references: [id])
+}
+
+model Document {
+  id            String          @id @default(uuid())
+  fileId        String
+  filename      String
+  filepath      String
+  description   String?
+  documentType  DocumentType
+  folderId      String?
+  uploadDate    DateTime        @default(now())
+  versionNumber Int             @default(1)
+  mimetype      String          @default("application/octet-stream")
+  size          Int             @default(0)
+  totalPages    Int?
+  file          File            @relation(fields: [fileId], references: [id])
+  folder        RegistryFolder? @relation(fields: [folderId], references: [id])
+  signatures    Signature[]
+  bookmarks     DocumentBookmark[]
+}
+
+model DocumentBookmark {
+  id           String   @id @default(uuid())
+  documentId   String
+  document     Document @relation(fields: [documentId], references: [id])
+  type         String   // Judgement, Affidavit, etc.
+  startPage    Int
+  endPage      Int
+  createdAt    DateTime @default(now())
+}
+
+model Remark {
+  id        String   @id @default(uuid())
+  fileId    String
+  userId    String
+  content   String
+  createdAt DateTime @default(now())
+  file      File     @relation(fields: [fileId], references: [id])
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Draft {
+  id        String         @id @default(uuid())
+  fileId    String
+  createdBy String
+  title     String
+  content   String
+  version   Int            @default(1)
+  isFinal   Boolean        @default(false)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  creator   User           @relation("CreatedBy", fields: [createdBy], references: [id])
+  file      File           @relation(fields: [fileId], references: [id])
+  versions  DraftVersion[]
+}
+
+model DraftVersion {
+  id            String   @id @default(uuid())
+  draftId       String
+  content       String
+  versionNumber Int
+  createdAt     DateTime @default(now())
+  draft         Draft    @relation(fields: [draftId], references: [id])
+}
+
+enum FileType {
+  GENERAL
+  CONFIDENTIAL
+  POLICY
+  PERSONNEL
+  FINANCIAL
+}
+
+enum FileNature {
+  RUNNING
+  DISPOSAL
+}
+
+enum FileStatus {
+  CREATED
+  UNDER_REVIEW
+  FORWARDED
+  SIGNED
+  CLOSED
+  REJECTED
+  HELD
+}
+
+enum FolderStatus {
+  ACTIVE
+  IN_TRANSIT
+  CLOSED
+}
+
+enum DocumentType {
+  NOTE_SHEET
+  CORRESPONDENCE
+  DRAFT
+  ANNEXURE
+  ORDER
+  VERDICT
+  MINUTES
+  TRIAL
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id])
+  action     String
+  entityType String
+  entityId   String?
+  details    Json?
+  createdAt  DateTime @default(now())
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  REJECTED
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  title     String
+  message   String
+  type      NotificationType @default(INFO)
+  isRead    Boolean          @default(false)
+  link      String?
+  createdAt DateTime         @default(now())
+  user      User             @relation(fields: [userId], references: [id])
+}
+
+enum NotificationType {
+  INFO
+  SUCCESS
+  WARNING
+  ERROR
+  ASSIGNMENT
+  MOVEMENT
+}
+
+enum SignatureType {
+  DSC
+  ESIGN
+}
+
+model Signature {
+  id                 String         @id @default(uuid())
+  documentId         String
+  signedById         String
+  signatureType      SignatureType
+  signatureHash      String
+  originalHash       String
+  certificateInfo    Json
+  signedAt           DateTime       @default(now())
+  verificationStatus String
+  document           Document       @relation(fields: [documentId], references: [id])
+  signedBy           User           @relation(fields: [signedById], references: [id])
+}
+
+model Bookmark {
+  id        String   @id @default(uuid())
+  userId    String
+  fileId    String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  file      File     @relation(fields: [fileId], references: [id])
+
+  @@unique([userId, fileId])
+}
